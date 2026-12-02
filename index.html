@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101629">
+  <meta name="description" content="Poke-Sky : une communaut&#xE9; gaming conviviale. Rejoins-nous sur Discord !">
+  <title>Poke-Sky &#x2014; La communaut&#xE9; prend son envol</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f7ff;
+      --muted: #aab3ca;
+      --night: #101629;
+      --panel: #19223a;
+      --blue: #70d6ff;
+      --pink: #ff91c8;
+      --yellow: #ffe28a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 78% 12%, #302653 0, transparent 34rem),
+        radial-gradient(ellipse at 4% 55%, #183b5a 0, transparent 30rem),
+        var(--night);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1.15rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid #ffffff3d;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #70d6ff, #a58bff 60%, #ff91c8);
+      box-shadow: 0 8px 26px #70d6ff26;
+      color: #141a2d;
+      font-size: 1.35rem;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+
+    .nav-link:hover { color: var(--ink); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 570px;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 50px;
+      padding-block: 60px 85px;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid #ffffff20;
+      border-radius: 99px;
+      background: #ffffff0a;
+      color: #d7ddf0;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8df0bc;
+      box-shadow: 0 0 12px #8df0bc;
+      content: "";
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 22px 0 16px;
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+    }
+
+    h1 span {
+      color: transparent;
+      background: linear-gradient(100deg, var(--blue), #b9a2ff 55%, var(--pink));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .intro {
+      max-width: 510px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-size: .95rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      color: #101629;
+      background: linear-gradient(100deg, var(--blue), #b4a1ff);
+      box-shadow: 0 10px 32px #70d6ff24;
+    }
+
+    .button-primary:hover { box-shadow: 0 12px 38px #70d6ff40; }
+
+    .button-secondary {
+      border-color: #ffffff24;
+      background: #ffffff08;
+      color: var(--ink);
+    }
+
+    .button[aria-disabled="true"] { cursor: default; opacity: .8; }
+    .button[aria-disabled="true"]:hover { transform: none; }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 360px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .art-decoration { position: absolute; z-index: 1; pointer-events: none; }
+    .pokeball {
+      top: 16%;
+      right: 7%;
+      display: grid;
+      width: 52px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 3px solid #22273a;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, #f45b6c 0 46%, #22273a 46% 55%, #f4f4f6 55%);
+      box-shadow: 0 8px 22px #080c1866, inset 0 0 0 2px #ffffff38;
+      animation: ball-bob 3.2s ease-in-out infinite;
+    }
+    .pokeball::after {
+      width: 17px;
+      aspect-ratio: 1;
+      border: 3px solid #22273a;
+      border-radius: 50%;
+      background: #f4f4f6;
+      box-shadow: inset 0 0 0 2px #aab3ca;
+      content: "";
+    }
+    .type-orbit {
+      display: grid;
+      width: 39px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid #ffffff30;
+      border-radius: 14px;
+      background: #202b43db;
+      box-shadow: 0 8px 20px #080c1855;
+      font-size: 1.15rem;
+      animation: sky-drift 4s ease-in-out infinite;
+    }
+    .type-orbit.fire { bottom: 17%; left: 5%; animation-delay: -1s; }
+    .type-orbit.water { top: 19%; left: 8%; animation-delay: -2.2s; }
+    .type-orbit.grass { right: 9%; bottom: 16%; animation-delay: -.6s; }
+
+    .orb {
+      position: absolute;
+      z-index: -1;
+      width: min(350px, 75vw);
+      aspect-ratio: 1;
+      border: 1px solid #ffffff1a;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #70d6ff40, #a58bff14 52%, transparent 70%);
+      box-shadow: 0 0 100px #a58bff17, inset 0 0 60px #ffffff08;
+      animation: orb-glow 5s ease-in-out infinite;
+    }
+
+    .cloud-card {
+      position: relative;
+      width: min(340px, 85%);
+      padding: 26px;
+      transform: rotate(-4deg);
+      border: 1px solid #ffffff25;
+      border-radius: 25px;
+      background: linear-gradient(145deg, #253451eF, #1a2038ee);
+      box-shadow: 0 30px 80px #080c18a8;
+    }
+
+    .cloud-card::before, .cloud-card::after {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      background: #273653;
+      content: "";
+    }
+
+    .cloud-card::before { top: -23px; left: 36px; width: 72px; height: 54px; }
+    .cloud-card::after { top: -13px; left: 83px; width: 86px; height: 65px; }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .card-label { color: #c8d3e8; font-size: .76rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .online { color: #9af0c2; font-size: .76rem; }
+    .online::before { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #8df0bc; content: ""; }
+
+    .spark {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      margin: 30px auto 16px;
+      place-items: center;
+      border: 1px solid #ffffff30;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #70d6ff, #b29bff 65%, #ff91c8);
+      color: #141a2d;
+      font-size: 2.4rem;
+      box-shadow: 0 10px 30px #70d6ff35;
+      animation: sparkle 2.6s ease-in-out infinite;
+    }
+
+    .card-title { margin: 0; text-align: center; font-size: 1.5rem; letter-spacing: -.04em; }
+    .card-copy { margin: 5px 0 24px; color: var(--muted); text-align: center; font-size: .9rem; }
+
+    .member-row { display: flex; align-items: center; justify-content: space-between; padding-top: 15px; border-top: 1px solid #ffffff17; }
+    .avatars { display: flex; padding-left: 5px; }
+    .avatar {
+      display: grid;
+      width: 31px;
+      aspect-ratio: 1;
+      margin-left: -5px;
+      place-items: center;
+      border: 2px solid #202a42;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #ffd68a, #ff91c8);
+      color: #1c2033;
+      font-size: .72rem;
+      font-weight: 900;
+    }
+    .avatar:nth-child(2) { background: linear-gradient(140deg, #9cf0c6, #70d6ff); }
+    .avatar:nth-child(3) { background: linear-gradient(140deg, #b9a2ff, #ff91c8); }
+    .avatar:nth-child(4) { background: #f7f1df; }
+    .member-count { color: #d4dbee; font-size: .78rem; }
+
+    .features { padding: 20px 0 100px; }
+    .section-heading { max-width: 560px; margin-bottom: 27px; }
+    .section-heading h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.05em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .feature {
+      min-height: 190px;
+      padding: 24px;
+      border: 1px solid #ffffff14;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ffffff0c, #ffffff05);
+    }
+    .feature-icon {
+      display: grid;
+      width: 44px;
+      aspect-ratio: 1;
+      margin-bottom: 18px;
+      place-items: center;
+      border: 1px solid #ffffff1b;
+      border-radius: 14px;
+      background: #ffffff0d;
+      font-size: 1.2rem;
+    }
+    .feature h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .pokemon-section { padding: 0 0 85px; }
+    .pokemon-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .pokemon-heading .section-heading { margin-bottom: 27px; }
+    .type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 29px;
+      padding: 7px 11px;
+      border: 1px solid #ffffff20;
+      border-radius: 99px;
+      background: #ffffff09;
+      color: #dce4f6;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pokemon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .pokemon-card {
+      position: relative;
+      min-height: 182px;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid #ffffff19;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ffffff0d, #ffffff05);
+    }
+    .pokemon-card::after {
+      position: absolute;
+      right: -24px;
+      bottom: -34px;
+      width: 120px;
+      aspect-ratio: 1;
+      border: 1px solid #ffffff12;
+      border-radius: 50%;
+      background: var(--glow);
+      content: "";
+      opacity: .6;
+    }
+    .pokemon-card:nth-child(1) { --glow: #ff9a7a22; }
+    .pokemon-card:nth-child(2) { --glow: #70d6ff24; }
+    .pokemon-card:nth-child(3) { --glow: #91e9a522; }
+    .pokemon-icon { font-size: 1.6rem; }
+    .pokemon-card h3 { position: relative; z-index: 1; margin: 15px 0 5px; font-size: 1.08rem; }
+    .pokemon-card p { position: relative; z-index: 1; max-width: 290px; margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .clips-heading { margin: 48px 0 18px; }
+    .clips-heading h3 { margin: 0 0 5px; font-size: 1.35rem; letter-spacing: -.03em; }
+    .clips-heading p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .clip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .clip-card {
+      overflow: hidden;
+      padding: 10px;
+      border: 1px solid #ffffff19;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ffffff0d, #ffffff05);
+    }
+    .clip-scene {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #243555, #35305b);
+    }
+    .clip-scene svg { display: block; width: 100%; height: 100%; }
+    .scene-star { transform-box: fill-box; transform-origin: center; animation: star-twinkle 2.4s ease-in-out infinite; }
+    .scene-star:nth-child(2n) { animation-delay: -1.1s; }
+    .scene-creature { transform-box: fill-box; transform-origin: center bottom; animation: creature-hop 2.8s ease-in-out infinite; }
+    .scene-creature.alt { animation-name: creature-float; animation-duration: 3.6s; }
+    .scene-creature.third { animation-duration: 3.1s; }
+    .scene-glow { animation: scene-breathe 4s ease-in-out infinite; }
+    .clip-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 3px 2px; }
+    .clip-caption h4 { margin: 0; font-size: .95rem; }
+    .clip-caption p { margin: 3px 0 0; color: var(--muted); font-size: .8rem; }
+    .clip-toggle {
+      flex: 0 0 auto;
+      min-width: 82px;
+      padding: 7px 9px;
+      border: 1px solid #ffffff24;
+      border-radius: 10px;
+      background: #ffffff0a;
+      color: var(--ink);
+      font: inherit;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .clip-toggle:hover { background: #ffffff16; }
+
+    .join {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 80px;
+      padding: 32px;
+      border: 1px solid #ffffff1c;
+      border-radius: 24px;
+      background: linear-gradient(110deg, #70d6ff16, #a58bff12 58%, #ff91c812);
+    }
+    .join h2 { margin: 0 0 5px; font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: -.04em; }
+    .join p { margin: 0; color: var(--muted); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 22px 0 30px;
+      border-top: 1px solid #ffffff16;
+      color: #929cb5;
+      font-size: .82rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 3;
+      max-width: min(360px, calc(100% - 40px));
+      padding: 13px 17px;
+      transform: translateY(20px);
+      border: 1px solid #ffffff24;
+      border-radius: 13px;
+      background: #202b43;
+      box-shadow: 0 12px 35px #0006;
+      color: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.visible { transform: translateY(0); opacity: 1; }
+
+    @keyframes ball-bob {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-12px) rotate(9deg); }
+    }
+    @keyframes sky-drift {
+      0%, 100% { transform: translateY(0) rotate(-7deg); }
+      50% { transform: translateY(-9px) rotate(8deg); }
+    }
+    @keyframes orb-glow {
+      0%, 100% { opacity: .72; transform: scale(.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes sparkle {
+      0%, 100% { transform: rotate(0) scale(1); }
+      50% { transform: rotate(12deg) scale(1.07); }
+    }
+    @keyframes creature-hop {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      48% { transform: translateY(-13px) rotate(3deg); }
+      58% { transform: translateY(-13px) rotate(3deg) scale(1.04, .96); }
+    }
+    @keyframes creature-float {
+      0%, 100% { transform: translateY(3px) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+    @keyframes star-twinkle {
+      0%, 100% { opacity: .4; transform: scale(.75) rotate(0); }
+      50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+    }
+    @keyframes scene-breathe {
+      0%, 100% { opacity: .35; }
+      50% { opacity: .75; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { min-height: unset; grid-template-columns: 1fr; gap: 10px; padding-block: 58px 55px; }
+      .hero-copy { text-align: center; }
+      .intro { margin-inline: auto; }
+      .actions { justify-content: center; }
+      .art { min-height: 330px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: unset; }
+      .pokemon-heading { align-items: flex-start; flex-direction: column; gap: 0; }
+      .pokemon-heading .section-heading { margin-bottom: 10px; }
+      .type-tag { margin-bottom: 20px; }
+      .pokemon-grid { grid-template-columns: 1fr; }
+      .clip-grid { grid-template-columns: 1fr; }
+      .join { align-items: flex-start; flex-direction: column; padding: 25px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .pokeball, .type-orbit, .orb, .spark, .scene-star, .scene-creature, .scene-glow { animation: none !important; }
+      .clip-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Poke-Sky, accueil">
+      <span class="brand-mark" aria-hidden="true">&#x2726;</span>
+      <span>Poke-Sky</span>
+    </a>
+    <a class="nav-link" href="#communaute">La communaut&#xE9;</a>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Une communaut&#xE9; qui d&#xE9;colle</span>
+        <h1 id="hero-title">Le ciel est plus beau <span>ensemble.</span></h1>
+        <p class="intro">Bienvenue chez Poke-Sky : un coin tranquille pour parler Pok&#xE9;mon, jouer ensemble et rencontrer de nouvelles personnes. Prends ta place parmi nous !</p>
+        <div class="actions">
+          <a class="button button-primary invite-link" href="#communaute" aria-disabled="true">&#x2601;&#xFE0F; <span>Invitation bient&#xF4;t</span></a>
+          <a class="button button-secondary" href="#communaute">D&#xE9;couvrir le serveur <span aria-hidden="true">&#x2193;</span></a>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="art-decoration pokeball"></div>
+        <div class="art-decoration type-orbit fire">&#x1F525;</div>
+        <div class="art-decoration type-orbit water">&#x1F4A7;</div>
+        <div class="art-decoration type-orbit grass">&#x1F33F;</div>
+        <div class="cloud-card">
+          <div class="card-top">
+            <span class="card-label">Ton prochain QG</span>
+            <span class="online">En ligne</span>
+          </div>
+          <div class="spark">&#x2726;</div>
+          <h2 class="card-title">Poke-Sky</h2>
+          <p class="card-copy">Du fun, des amis, et plein de bonnes ondes.</p>
+          <div class="member-row">
+            <div class="avatars">
+              <span class="avatar">P</span><span class="avatar">S</span><span class="avatar">&#x2726;</span><span class="avatar">+</span>
+            </div>
+            <span class="member-count">Une place pour toi !</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features wrap" id="communaute" aria-labelledby="features-title">
+      <div class="section-heading">
+        <h2 id="features-title">Un serveur, plein de fa&#xE7;ons de s&#x2019;amuser.</h2>
+        <p>Que tu viennes pour jouer ou simplement papoter, tu es le ou la bienvenu&#xB7;e.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">&#x1F3AE;</span>
+          <h3>Sessions gaming</h3>
+          <p>Organise des parties et trouve des co&#xE9;quipiers quand tu veux.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">&#x1F4AC;</span>
+          <h3>Discussions sans pression</h3>
+          <p>Partage tes id&#xE9;es, tes d&#xE9;couvertes ou juste un bonjour.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon" aria-hidden="true">&#x2728;</span>
+          <h3>Une ambiance bienveillante</h3>
+          <p>Un espace accueillant o&#xF9; chacun peut trouver sa communaut&#xE9;.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pokemon-section wrap" aria-labelledby="pokemon-title">
+      <div class="pokemon-heading">
+        <div class="section-heading">
+          <h2 id="pokemon-title">Le coin des fans de Pok&#xE9;mon</h2>
+          <p>Parlons aventures, partageons nos astuces et faisons &#xE9;quipe entre dresseurs.</p>
+        </div>
+        <span class="type-tag"><span aria-hidden="true">&#x26A1;</span> Attrape la bonne ambiance</span>
+      </div>
+      <div class="pokemon-grid">
+        <article class="pokemon-card">
+          <span class="pokemon-icon" aria-hidden="true">&#x1F525;</span>
+          <h3>Combats &amp; strat&#xE9;gies</h3>
+          <p>&#xC9;change tes conseils d&#x2019;&#xE9;quipe et pr&#xE9;pare ta prochaine victoire.</p>
+        </article>
+        <article class="pokemon-card">
+          <span class="pokemon-icon" aria-hidden="true">&#x1F4A7;</span>
+          <h3>&#xC9;changes entre dresseurs</h3>
+          <p>Discute de tes trouvailles et partage tes d&#xE9;couvertes avec la communaut&#xE9;.</p>
+        </article>
+        <article class="pokemon-card">
+          <span class="pokemon-icon" aria-hidden="true">&#x1F33F;</span>
+          <h3>Actus &amp; souvenirs</h3>
+          <p>Raconte ton aventure Pok&#xE9;mon pr&#xE9;f&#xE9;r&#xE9;e ou parle des nouveaut&#xE9;s.</p>
+        </article>
+      </div>
+      <div class="clips-heading">
+        <h3>Mini-clips anim&#xE9;s</h3>
+        <p>De petites sc&#xE8;nes en boucle avec des cr&#xE9;atures fantastiques originales.</p>
+      </div>
+      <div class="clip-grid">
+        <article class="clip-card">
+          <div class="clip-scene">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Une petite cr&#xE9;ature bleue bondit dans un ciel &#xE9;toil&#xE9;">
+              <defs>
+                <linearGradient id="sceneSkyA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#214e70"/><stop offset="1" stop-color="#544178"/></linearGradient>
+                <linearGradient id="creatureA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0e2"/><stop offset="1" stop-color="#54a9d8"/></linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#sceneSkyA)"/>
+              <circle class="scene-glow" cx="230" cy="50" r="52" fill="#9adfff" opacity=".4"/>
+              <path d="M0 148 Q70 129 135 151 T320 143 V180 H0Z" fill="#263d5b"/>
+              <path class="scene-star" d="M48 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff1b8"/>
+              <path class="scene-star" d="M265 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d8caff"/>
+              <g class="scene-creature">
+                <path d="M125 119q-25-3-29-24 19 1 32 15M195 119q25-3 29-24-19 1-32 15" fill="#73c9dd"/>
+                <path d="M118 113q-6-39 17-52 10-24 30-10 20-14 30 10 23 13 17 52-5 30-47 31t-47-31" fill="url(#creatureA)" stroke="#d4fff2" stroke-width="3"/>
+                <ellipse cx="145" cy="99" rx="4" ry="6" fill="#20334d"/><ellipse cx="175" cy="99" rx="4" ry="6" fill="#20334d"/>
+                <path d="M151 112q9 8 18 0" fill="none" stroke="#315675" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="136" cy="109" r="4" fill="#ffb5c5"/><circle cx="184" cy="109" r="4" fill="#ffb5c5"/>
+                <circle cx="143" cy="80" r="3" fill="#eaffd5"/><circle cx="180" cy="70" r="2" fill="#eaffd5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="clip-caption">
+            <div><h4>Le bond des nuages</h4><p>Une promenade dans le ciel</p></div>
+            <button class="clip-toggle" type="button" aria-label="Mettre l&#x2019;animation en pause" aria-pressed="false">&#x2161; Pause</button>
+          </div>
+        </article>
+
+        <article class="clip-card">
+          <div class="clip-scene">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Une petite cr&#xE9;ature orange danse sous des lumi&#xE8;res">
+              <defs>
+                <linearGradient id="sceneSkyB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#693f61"/><stop offset="1" stop-color="#b66c58"/></linearGradient>
+                <linearGradient id="creatureB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd18a"/><stop offset="1" stop-color="#f28a77"/></linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#sceneSkyB)"/>
+              <circle class="scene-glow" cx="80" cy="54" r="45" fill="#ffe1a0" opacity=".4"/>
+              <path d="M0 150 Q75 133 145 151 T320 145 V180 H0Z" fill="#573958"/>
+              <path class="scene-star" d="M52 67l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff0b0"/>
+              <path class="scene-star" d="M265 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff0b0"/>
+              <g class="scene-creature alt">
+                <path d="M140 69l10-25 12 23 17-21 1 29" fill="#ffe19b" stroke="#fff0c9" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M115 119q-13-24 3-43 12-14 37-13 34-1 48 20 12 21-4 42-16 20-43 19-28-1-41-25" fill="url(#creatureB)" stroke="#ffe0ad" stroke-width="3"/>
+                <path d="M116 104q-20-10-24 6 13 13 29 8M197 105q20-10 24 6-13 13-29 8" fill="#f3a47e"/>
+                <ellipse cx="145" cy="100" rx="4" ry="6" fill="#4a3450"/><ellipse cx="174" cy="100" rx="4" ry="6" fill="#4a3450"/>
+                <path d="M151 112q8 6 16 0" fill="none" stroke="#8b4e56" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="135" cy="109" r="4" fill="#f27f86"/><circle cx="184" cy="109" r="4" fill="#f27f86"/>
+              </g>
+            </svg>
+          </div>
+          <div class="clip-caption">
+            <div><h4>La danse des lucioles</h4><p>Un petit pas de f&#xEA;te</p></div>
+            <button class="clip-toggle" type="button" aria-label="Mettre l&#x2019;animation en pause" aria-pressed="false">&#x2161; Pause</button>
+          </div>
+        </article>
+
+        <article class="clip-card">
+          <div class="clip-scene">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Une petite cr&#xE9;ature violette flotte parmi des &#xE9;toiles">
+              <defs>
+                <linearGradient id="sceneSkyC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293b69"/><stop offset="1" stop-color="#594d83"/></linearGradient>
+                <linearGradient id="creatureC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8b5ff"/><stop offset="1" stop-color="#8f9cf3"/></linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#sceneSkyC)"/>
+              <circle class="scene-glow" cx="240" cy="60" r="56" fill="#c5afff" opacity=".35"/>
+              <path d="M0 151 Q72 135 143 153 T320 146 V180 H0Z" fill="#30375e"/>
+              <path class="scene-star" d="M68 43l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff0b0"/>
+              <path class="scene-star" d="M260 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff0b0"/>
+              <g class="scene-creature third">
+                <path d="M130 93q-27-31-39-5 12 23 37 25M190 93q27-31 39-5-12 23-37 25" fill="#adb9ff" stroke="#e0d9ff" stroke-width="3"/>
+                <path d="M124 111q-2-42 36-49 38 7 36 49-2 33-36 37-34-4-36-37" fill="url(#creatureC)" stroke="#e6d9ff" stroke-width="3"/>
+                <path d="M151 65q9-20 18 0" fill="none" stroke="#f4d6ff" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="147" cy="105" rx="4" ry="6" fill="#37355f"/><ellipse cx="173" cy="105" rx="4" ry="6" fill="#37355f"/>
+                <path d="M153 117q7 6 14 0" fill="none" stroke="#66518a" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="138" cy="114" r="4" fill="#f5a9d2"/><circle cx="182" cy="114" r="4" fill="#f5a9d2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="clip-caption">
+            <div><h4>Le r&#xEA;veur d&#x2019;&#xE9;toiles</h4><p>En route vers la lune</p></div>
+            <button class="clip-toggle" type="button" aria-label="Mettre l&#x2019;animation en pause" aria-pressed="false">&#x2161; Pause</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="join wrap">
+      <div>
+        <h2>On garde une place au chaud pour toi.</h2>
+        <p>Rejoins Poke-Sky et viens dire bonjour &#xE0; la communaut&#xE9;.</p>
+      </div>
+      <a class="button button-primary invite-link" href="#communaute" aria-disabled="true"><span>Rejoindre Poke-Sky</span> <span aria-hidden="true">&#x2197;</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>&#xA9; <span id="year"></span> Poke-Sky</span>
+    <span>Fait avec de bonnes ondes &#x2601;&#xFE0F;</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Remplace cette valeur par le lien d'invitation de ton serveur Discord.
+    const DISCORD_INVITE = "https://discord.gg/qtGNg656A";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".clip-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const scene = button.closest(".clip-card").querySelector(".clip-scene");
+        const paused = button.getAttribute("aria-pressed") !== "true";
+        scene.classList.toggle("is-paused", paused);
+        scene.querySelectorAll("svg *").forEach((element) => {
+          element.style.animationPlayState = paused ? "paused" : "";
+        });
+        button.setAttribute("aria-pressed", String(paused));
+        button.setAttribute("aria-label", paused ? "Reprendre l\u{2019}animation" : "Mettre l\u{2019}animation en pause");
+        button.textContent = paused ? "\u{25B6} Reprendre" : "\u{2161} Pause";
+      });
+    });
+
+    const inviteLinks = document.querySelectorAll(".invite-link");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    if (DISCORD_INVITE) {
+      inviteLinks.forEach((link) => {
+        link.href = DISCORD_INVITE;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.removeAttribute("aria-disabled");
+        link.querySelector("span").textContent = "Rejoindre Poke-Sky";
+      });
+    } else {
+      inviteLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          toast.textContent = "Le lien d\u{2019}invitation sera ajout\u{E9} tr\u{E8}s bient\u{F4}t !";
+          toast.classList.add("visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 3200);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
